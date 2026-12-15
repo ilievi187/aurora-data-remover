@@ -16,7 +16,7 @@ hiddenimports = collect_submodules('fuck_data_brokers')
 
 a = Analysis(
     ['gui_app.py'],
-    pathex=[],
+    pathex=[os.path.join(SPECPATH, 'src')],
     binaries=[],
     datas=datas,
     hiddenimports=hiddenimports,

@@ -25,9 +25,25 @@ SRC = Path(__file__).resolve().parent / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from fuck_data_brokers import (
-    addresses, formcheck, inbound, laws, pages, person, records, replies, roster, storage, tracker,
-)
+import importlib as _importlib
+
+# In a PyInstaller bundle the name may resolve to the root shim; load the real
+# package explicitly so the frozen app never trips over it.
+_fdb = _importlib.import_module("fuck_data_brokers")
+if not hasattr(_fdb, "__path__"):
+    _fdb = sys.modules["fuck_data_brokers"]
+
+addresses = _fdb.addresses
+formcheck = _fdb.formcheck
+inbound = _fdb.inbound
+laws = _fdb.laws
+pages = _fdb.pages
+person = _fdb.person
+records = _fdb.records
+replies = _fdb.replies
+roster = _fdb.roster
+storage = _fdb.storage
+tracker = _fdb.tracker
 
 DONATE_URL = "https://www.buymeacoffee.com/aurorauap"
 
