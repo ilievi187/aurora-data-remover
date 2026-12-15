@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.join(SPECPATH, 'src'))
 datas = [
     ('src/fuck_data_brokers/data', 'fuck_data_brokers/data'),
 ]
-hiddenimports = collect_submodules('fuck_data_brokers')
+hiddenimports = ['fuck_data_brokers'] + collect_submodules('fuck_data_brokers')
 
 a = Analysis(
     ['gui_app.py'],
