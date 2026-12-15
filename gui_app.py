@@ -33,6 +33,13 @@ _fdb = _importlib.import_module("fuck_data_brokers")
 if not hasattr(_fdb, "__path__"):
     _fdb = sys.modules["fuck_data_brokers"]
 
+# A package only carries its submodules as attributes once they have been
+# imported. The frozen app never imports them on its own, so ask for each one
+# explicitly; without this the lines below raise AttributeError at startup.
+for _mod in ("addresses", "formcheck", "inbound", "laws", "pages", "person",
+             "records", "replies", "roster", "storage", "tracker"):
+    _importlib.import_module("fuck_data_brokers." + _mod)
+
 addresses = _fdb.addresses
 formcheck = _fdb.formcheck
 inbound = _fdb.inbound
