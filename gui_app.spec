@@ -4,15 +4,42 @@
 import os
 import sys
 
-from PyInstaller.utils.hooks import collect_submodules
-
 # The spec sits next to src/, so the package is importable for the analysis.
 sys.path.insert(0, os.path.join(SPECPATH, 'src'))
 
 datas = [
     ('src/fuck_data_brokers/data', 'fuck_data_brokers/data'),
 ]
-hiddenimports = ['fuck_data_brokers'] + collect_submodules('fuck_data_brokers')
+# The name "fuck_data_brokers" can resolve to the repository-root shim instead of
+# the real package in src/, and a frozen build then carries the shim only - its
+# self-substitution fails and the app dies at startup. List every package module
+# explicitly so the whole package lands in the bundle.
+hiddenimports = [
+    'fuck_data_brokers',
+    'fuck_data_brokers.__main__',
+    'fuck_data_brokers.addresses',
+    'fuck_data_brokers.cli',
+    'fuck_data_brokers.clock',
+    'fuck_data_brokers.commands',
+    'fuck_data_brokers.errors',
+    'fuck_data_brokers.formcheck',
+    'fuck_data_brokers.inbound',
+    'fuck_data_brokers.intro',
+    'fuck_data_brokers.laws',
+    'fuck_data_brokers.mcp_server',
+    'fuck_data_brokers.menu',
+    'fuck_data_brokers.outbound',
+    'fuck_data_brokers.pages',
+    'fuck_data_brokers.person',
+    'fuck_data_brokers.prompts',
+    'fuck_data_brokers.records',
+    'fuck_data_brokers.registry',
+    'fuck_data_brokers.replies',
+    'fuck_data_brokers.roster',
+    'fuck_data_brokers.storage',
+    'fuck_data_brokers.templates',
+    'fuck_data_brokers.tracker',
+]
 
 a = Analysis(
     ['gui_app.py'],
