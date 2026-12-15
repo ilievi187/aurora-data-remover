@@ -31,6 +31,8 @@ jobs:
       - name: Package AppImage (Linux)
         if: runner.os == 'Linux'
         run: |
+          sudo apt-get update -y > /dev/null 2>&1
+          sudo apt-get install -y desktop-file-utils > /dev/null 2>&1
           curl -sSL -o appimagetool "https://github.com/AppImage/AppImageKit/releases/download/continuous/appimagetool-x86_64.AppImage"
           chmod +x appimagetool
           ./appimagetool --appimage-extract >/dev/null 2>&1 || true
