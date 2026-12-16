@@ -7,6 +7,16 @@ import sys
 # The spec sits next to src/, so the package is importable for the analysis.
 sys.path.insert(0, os.path.join(SPECPATH, 'src'))
 
+# The repository-root shim is a plain module: when the analysis resolves the bare
+# name it wins over the package in src/ (first match wins), so the bundle would
+# carry the shim only and a frozen app would die at startup with
+# ModuleNotFoundError. The shim exists for `python fuck_data_brokers.py` from a
+# source download; drop it for the build so src/fuck_data_brokers/ is the only
+# definition of the name.
+_shim = os.path.join(SPECPATH, 'fuck_data_brokers.py')
+if os.path.isfile(_shim):
+    os.remove(_shim)
+
 datas = [
     ('src/fuck_data_brokers/data', 'fuck_data_brokers/data'),
 ]

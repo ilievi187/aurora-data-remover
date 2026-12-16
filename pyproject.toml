@@ -1,5 +1,5 @@
 # Packaging. The tool lives in src/fuck_data_brokers, with its lists in src/fuck_data_brokers/data.
-# From a download of the repository, `python -m fuck_data_brokers` runs it without any of this.
+# From a download of the repository, `python fuck_data_brokers.py` runs it without any of this.
 
 [build-system]
 requires = ["hatchling>=1.27", "hatch-fancy-pypi-readme>=24"]
@@ -48,7 +48,7 @@ replacement = '](https://github.com/gary23w/f-ck_data_brokers/blob/main/\1)'
 
 # The source archive carries the launcher and the tests, so packagers (Homebrew, conda-forge) can run and check it.
 [tool.hatch.build.targets.sdist]
-only-include = ["src", "tests", "README.md", "LICENSE", "policy.md"]
+only-include = ["src", "tests", "fuck_data_brokers.py", "README.md", "LICENSE", "policy.md"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/fuck_data_brokers"]
